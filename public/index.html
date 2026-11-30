@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celebrare — Event Photo Pass & Direct UPI</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-warm: #f4efe6;
+      --ink: #1f1629;
+      --muted: #665c70;
+      --line: #e6dfd3;
+      --accent: #e05a1e;
+      --accent-dark: #b94411;
+      --plum: #3b1d5e;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #047857;
+      --warn-bg: #fffbeb;
+      --warn-fg: #b45309;
+      --bad-bg: #fef2f2;
+      --bad-fg: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-group { display: flex; align-items: baseline; gap: 10px; }
+    .logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--plum);
+    }
+    .logo-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .nav-actions { display: flex; gap: 8px; }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 26px auto;
+      padding: 0 24px 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(31, 22, 41, 0.03);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #d8cfc0;
+      background: #fffdfb;
+      color: var(--ink);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.77rem;
+      min-height: 148px;
+      background: var(--surface-warm);
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.sec {
+      background: var(--surface-warm);
+      color: var(--ink);
+      border: 1px solid #d8cfc0;
+    }
+    button.sec:hover { background: #eae2d3; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .tile {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fffdfb;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .tile:hover { transform: translateY(-1px); }
+    .tile.selected {
+      border-color: var(--accent);
+      background: #fff6f0;
+    }
+    .tile.unlocked {
+      border-color: var(--ok-fg);
+      background: var(--ok-bg);
+    }
+    .frame {
+      height: 82px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+    }
+    .tile-name { font-size: 0.84rem; font-weight: 600; }
+    .tile-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .badge.PENDING { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge.PAID { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.EXPIRED { background: var(--bad-bg); color: var(--bad-fg); }
+
+    .checkout-box {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      flex-wrap: wrap;
+    }
+    .checkout-box img {
+      background: #fff;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .amount-big { font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+    .timer-line { font-size: 0.84rem; font-weight: 600; color: var(--accent-dark); margin: 5px 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip-row button { padding: 6px 10px; font-size: 0.76rem; }
+
+    .verdict {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-warm);
+      border: 1px solid #d8cfc0;
+      font-size: 0.82rem;
+    }
+    .log-row {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.79rem;
+    }
+    .log-row:last-child { border-bottom: none; }
+    .dl-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--ok-fg);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand-group">
+      <span class="logo">Celebrare</span>
+      <span class="logo-tag">Direct UPI Event Gallery</span>
+    </div>
+    <div class="nav-actions">
+      <button class="sec" onclick="refreshAll()">Refresh</button>
+      <button class="sec" onclick="resetDemo()">Reset Session</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Left: Event Gallery & Direct UPI Checkout -->
+    <div>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Pick Your Event Photos</h2>
+        </div>
+        <div class="hint">Pay the photographer directly via UPI—no gateway cut. Select photos below to generate a 5-minute payment QR.</div>
+
+        <div class="grid-2">
+          <div>
+            <label>Event & Photographer</label>
+            <select id="eventSelect" onchange="onEventChange()"></select>
+          </div>
+          <div>
+            <label>Guest Tag (Optional)</label>
+            <input id="guestLabel" value="Guest" />
+          </div>
+        </div>
+        <div id="photogMeta" class="hint mono" style="margin-top:-4px;"></div>
+
+        <div id="photoGrid" class="photos"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <strong id="selectionSummary">0 photos selected · ₹0.00</strong>
+          <button onclick="createOrder()">Generate UPI QR (5 Min)</button>
+        </div>
+      </section>
+
+      <section class="card" id="orderPanel" style="display:none;">
+        <div class="card-head">
+          <h2 class="card-title">Pay Photographer <span id="orderTagText" class="mono" style="font-size:0.82rem;color:var(--muted);"></span></h2>
+          <span id="orderStatusPill" class="badge PENDING">PENDING</span>
+        </div>
+
+        <div class="checkout-box">
+          <img id="orderQr" width="144" height="144" alt="UPI QR" />
+          <div style="flex:1; min-width:200px;">
+            <div class="amount-big" id="orderAmountText">₹0.00</div>
+            <div style="font-size:0.84rem; color:var(--muted);" id="orderPayeeText"></div>
+            <div class="timer-line" id="orderTimerText"></div>
+            <div class="mono" style="font-size:0.7rem; color:var(--muted); word-break:break-all;" id="orderUpiUrl"></div>
+          </div>
+        </div>
+
+        <div id="lateAlertBox" class="verdict" style="display:none; background:var(--bad-bg); border-color:#fca5a5; color:var(--bad-fg);"></div>
+
+        <div style="margin-top:16px; font-size:0.86rem; font-weight:700;">Gallery Unlock Status</div>
+        <div id="orderPhotosGrid" class="photos"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Add Another Photographer</h2>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Photographer Name</label>
+            <input id="pName" placeholder="Nikhil Shenoy" />
+          </div>
+          <div>
+            <label>UPI ID</label>
+            <input id="pUpi" placeholder="nikhil.lens@okicici" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Event Name</label>
+            <input id="pEvent" placeholder="Udupi Beach Fest" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button style="width:100%; margin-bottom:12px;" onclick="addPhotographer()">Add to Platform</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right: Cloudflare Email Verification & Activity -->
+    <div>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Bank Alert Email Intake</h2>
+        </div>
+        <div class="hint">
+          Cloudflare Email Routing forwards bank credit emails to your Worker, which verifies DKIM/SPF and posts here (or paste a raw email below to test).
+        </div>
+
+        <div class="chip-row">
+          <button class="sec" onclick="loadSample('VALID')">Valid Credit</button>
+          <button class="sec" onclick="loadSample('SPOOFED')">Spoofed / Bad Auth</button>
+          <button class="sec" onclick="loadSample('DUPLICATE')">Duplicate UTR</button>
+          <button class="sec" onclick="loadSample('LATE')">Expired + Late Email</button>
+        </div>
+
+        <textarea id="rawEmailInput"></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button onclick="submitRawEmail()">Verify & Match Email</button>
+          <button class="sec" onclick="forceExpireActive()">Expire Now</button>
+        </div>
+
+        <div id="ingestVerdict" class="verdict" style="display:none;"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Recent Emails</h2>
+        </div>
+        <div id="emailFeed" style="max-height:220px; overflow-y:auto;"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Event Log</h2>
+        </div>
+        <div id="auditFeed" class="mono" style="max-height:190px; overflow-y:auto;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let state = null;
+    let chosenPhotos = new Set();
+    let activeOrderId = null;
+    let lastConfirmed = null;
+
+    async function refreshAll() {
+      const res = await fetch("/api/snapshot");
+      state = await res.json();
+      renderEventDropdown();
+      renderFeeds();
+      if (activeOrderId) await syncActiveOrder();
+    }
+
+    async function resetDemo() {
+      const res = await fetch("/api/reset", { method: "POST" });
+      state = await res.json();
+      activeOrderId = null;
+      chosenPhotos.clear();
+      document.getElementById("orderPanel").style.display = "none";
+      document.getElementById("ingestVerdict").style.display = "none";
+      renderEventDropdown();
+      renderFeeds();
+    }
+
+    function renderEventDropdown() {
+      const sel = document.getElementById("eventSelect");
+      const prev = sel.value;
+      sel.innerHTML = "";
+      for (const evt of state.events) {
+        const p = state.photographers.find((x) => x.id === evt.photographerId);
+        const opt = document.createElement("option");
+        opt.value = evt.id;
+        opt.textContent = `${evt.title} — ${p ? p.name : evt.photographerId}`;
+        sel.appendChild(opt);
+      }
+      if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+      onEventChange();
+    }
+
+    function onEventChange() {
+      const evtId = document.getElementById("eventSelect").value;
+      const evt = state.events.find((e) => e.id === evtId);
+      const p = state.photographers.find((x) => x.id === evt?.photographerId);
+      document.getElementById("photogMeta").textContent = p
+        ? `UPI: ${p.upiId} · Route: ${p.intakeEmail}`
+        : "";
+
+      const evPhotos = state.photos.filter((ph) => ph.eventId === evtId);
+      for (const id of [...chosenPhotos]) {
+        if (!evPhotos.some((ph) => ph.id === id)) chosenPhotos.delete(id);
+      }
+
+      const grid = document.getElementById("photoGrid");
+      grid.innerHTML = "";
+      for (const ph of evPhotos) {
+        const card = document.createElement("div");
+        card.className = "tile" + (chosenPhotos.has(ph.id) ? " selected" : "");
+        card.onclick = () => {
+          if (chosenPhotos.has(ph.id)) chosenPhotos.delete(ph.id);
+          else chosenPhotos.add(ph.id);
+          onEventChange();
+        };
+        card.innerHTML = `
+          <div class="frame" style="background:${ph.accent}">PREVIEW</div>
+          <div class="tile-name">${ph.label}</div>
+          <div class="tile-meta">
+            <span>${chosenPhotos.has(ph.id) ? "Selected" : "Tap to pick"}</span>
+            <strong>₹${ph.priceInr}</strong>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+
+      const total = evPhotos.filter((ph) => chosenPhotos.has(ph.id)).reduce((s, ph) => s + ph.priceInr, 0);
+      document.getElementById("selectionSummary").textContent = `${chosenPhotos.size} photos selected · ₹${total.toFixed(2)}`;
+      if (!document.getElementById("rawEmailInput").value.trim()) {
+        loadSample("VALID");
+      }
+    }
+
+    async function createOrder() {
+      const eventId = document.getElementById("eventSelect").value;
+      const guestLabel = document.getElementById("guestLabel").value;
+      if (chosenPhotos.size === 0) return alert("Pick at least one photo first.");
+
+      const res = await fetch("/api/payment-requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ eventId, photoIds: [...chosenPhotos], guestLabel })
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error);
+
+      activeOrderId = data.id;
+      renderOrder(data);
+      loadSample("VALID");
+      await refreshAll();
+    }
+
+    async function syncActiveOrder() {
+      if (!activeOrderId) return;
+      const res = await fetch(`/api/payment-requests/${activeOrderId}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      renderOrder(data);
+    }
+
+    function renderOrder(ord) {
+      document.getElementById("orderPanel").style.display = "block";
+      document.getElementById("orderTagText").textContent = `#${ord.orderTag}`;
+      const pill = document.getElementById("orderStatusPill");
+      pill.textContent = ord.status;
+      pill.className = `badge ${ord.status}`;
+
+      document.getElementById("orderQr").src = ord.qrDataUrl;
+      document.getElementById("orderAmountText").textContent = `₹${ord.amountInr}`;
+      document.getElementById("orderPayeeText").textContent = `${ord.photographerStudio} (${ord.photographerUpiId})`;
+      document.getElementById("orderUpiUrl").textContent = ord.upiIntentUrl;
+
+      const m = String(Math.floor(ord.remainingSec / 60)).padStart(2, "0");
+      const s = String(ord.remainingSec % 60).padStart(2, "0");
+      document.getElementById("orderTimerText").textContent =
+        ord.status === "PAID"
+          ? `Confirmed · UTR ${ord.matchedUtr}`
+          : ord.status === "EXPIRED"
+          ? "Expired after 5 minutes"
+          : `Valid for ${m}:${s}`;
+
+      const lateBox = document.getElementById("lateAlertBox");
+      if (ord.latePayment) {
+        lateBox.style.display = "block";
+        lateBox.textContent = `Late credit (UTR ${ord.latePayment.utr}, ₹${ord.latePayment.amountInr}) arrived after expiry. Order stays EXPIRED.`;
+      } else {
+        lateBox.style.display = "none";
+      }
+
+      const grid = document.getElementById("orderPhotosGrid");
+      grid.innerHTML = "";
+      for (const ph of ord.photos) {
+        const card = document.createElement("div");
+        card.className = "tile" + (ph.unlocked ? " unlocked" : "");
+        card.innerHTML = `
+          <div class="frame" style="background:${ph.accent}">${ph.unlocked ? "UNLOCKED" : ph.selected ? "LOCKED" : "UNSELECTED"}</div>
+          <div class="tile-name">${ph.label}</div>
+          <div class="tile-meta">
+            <span>₹${ph.priceInr}</span>
+            <span>${ph.unlocked ? "Ready" : "Locked"}</span>
+          </div>
+          ${ph.unlocked ? `<a class="dl-link" href="${ph.downloadPath}">Download</a>` : ""}
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function getActiveOrderOrFallback() {
+      if (activeOrderId && state?.requests) {
+        const found = state.requests.find((r) => r.id === activeOrderId);
+        if (found) return found;
+      }
+      const p = state?.photographers?.[0] || { intakeEmail: "arjun@pay.celebrare-events.in", upiId: "arjun.frames@okaxis" };
+      return {
+        intakeEmail: p.intakeEmail,
+        photographerUpiId: p.upiId,
+        amountInr: "150.00",
+        orderTag: "ORD-DEMO"
+      };
+    }
+
+    function buildEmailText({ from, to, subject, auth, utr, amount, tag, vpa }) {
+      return [
+        `From: ${from}`,
+        `To: ${to}`,
+        `Subject: ${subject}`,
+        `Authentication-Results: ${auth}`,
+        ``,
+        `Dear Customer, Rs. ${amount} has been credited to your account linked to ${vpa} via UPI Ref ${utr} (${tag}).`
+      ].join("\n");
+    }
+
+    async function loadSample(kind) {
+      const ord = getActiveOrderOrFallback();
+      const freshUtr = String(Math.floor(400000000000 + Math.random() * 599999999999));
+
+      if (kind === "VALID") {
+        document.getElementById("rawEmailInput").value = buildEmailText({
+          from: "alerts@hdfcbank.net",
+          to: ord.intakeEmail,
+          subject: `Credit Alert: Rs. ${ord.amountInr} credited via UPI`,
+          auth: "mx.cloudflare.net; dkim=pass header.d=hdfcbank.net; spf=pass smtp.mailfrom=hdfcbank.net; dmarc=pass",
+          utr: freshUtr,
+          amount: ord.amountInr,
+          tag: ord.orderTag,
+          vpa: ord.photographerUpiId
+        });
+      } else if (kind === "SPOOFED") {
+        document.getElementById("rawEmailInput").value = buildEmailText({
+          from: "bank-credit-alert@attacker-domain.com",
+          to: ord.intakeEmail,
+          subject: `Credit Alert: Rs. ${ord.amountInr} credited via UPI`,
+          auth: "mx.cloudflare.net; dkim=fail; spf=fail; dmarc=fail",
+          utr: freshUtr,
+          amount: ord.amountInr,
+          tag: ord.orderTag,
+          vpa: ord.photographerUpiId
+        });
+      } else if (kind === "DUPLICATE") {
+        if (!lastConfirmed) {
+          alert("Verify a Valid Credit first so a UTR exists to replay.");
+          return;
+        }
+        document.getElementById("rawEmailInput").value = buildEmailText({
+          from: "alerts@hdfcbank.net",
+          to: lastConfirmed.intakeEmail,
+          subject: `Credit Alert: Rs. ${lastConfirmed.amountInr} credited via UPI`,
+          auth: "mx.cloudflare.net; dkim=pass header.d=hdfcbank.net; spf=pass smtp.mailfrom=hdfcbank.net; dmarc=pass",
+          utr: lastConfirmed.matchedUtr,
+          amount: lastConfirmed.amountInr,
+          tag: lastConfirmed.orderTag,
+          vpa: lastConfirmed.photographerUpiId
+        });
+      } else if (kind === "LATE") {
+        if (activeOrderId) {
+          await fetch(`/api/payment-requests/${activeOrderId}/expire-now`, { method: "POST" });
+          await refreshAll();
+        }
+        document.getElementById("rawEmailInput").value = buildEmailText({
+          from: "alerts@icicibank.com",
+          to: ord.intakeEmail,
+          subject: `INR ${ord.amountInr} credited to A/c`,
+          auth: "mx.cloudflare.net; dkim=pass header.d=icicibank.com; spf=pass smtp.mailfrom=icicibank.com; dmarc=pass",
+          utr: freshUtr,
+          amount: ord.amountInr,
+          tag: ord.orderTag,
+          vpa: ord.photographerUpiId
+        });
+      }
+    }
+
+    async function submitRawEmail() {
+      const rawEmail = document.getElementById("rawEmailInput").value;
+      const res = await fetch("/api/ingest/raw-email", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: rawEmail
+      });
+      const out = await res.json();
+      const box = document.getElementById("ingestVerdict");
+      box.style.display = "block";
+      box.innerHTML = `<strong>${out.verdict}</strong> — ${out.message}`;
+
+      if (out.accepted && out.request) {
+        lastConfirmed = out.request;
+      }
+      await refreshAll();
+    }
+
+    async function forceExpireActive() {
+      if (!activeOrderId) return alert("Create a payment request first.");
+      await fetch(`/api/payment-requests/${activeOrderId}/expire-now`, { method: "POST" });
+      await refreshAll();
+    }
+
+    async function addPhotographer() {
+      const name = document.getElementById("pName").value.trim();
+      const upiId = document.getElementById("pUpi").value.trim();
+      const eventTitle = document.getElementById("pEvent").value.trim();
+      if (!name || !upiId) return alert("Enter name and UPI ID.");
+
+      const res = await fetch("/api/photographers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, upiId, eventTitle })
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error);
+
+      document.getElementById("pName").value = "";
+      document.getElementById("pUpi").value = "";
+      document.getElementById("pEvent").value = "";
+      await refreshAll();
+    }
+
+    function renderFeeds() {
+      const emailFeed = document.getElementById("emailFeed");
+      emailFeed.innerHTML = state.inboxEmails.length
+        ? state.inboxEmails
+            .map(
+              (e) => `
+              <div class="log-row">
+                <div><strong>${e.verdict}</strong> · ${e.detail}</div>
+                <div class="mono" style="color:var(--muted); font-size:0.71rem;">${e.from} → ${e.to}</div>
+              </div>`
+            )
+            .join("")
+        : `<div class="hint">No emails processed yet.</div>`;
+
+      const auditFeed = document.getElementById("auditFeed");
+      auditFeed.innerHTML = state.auditLog
+        .map((a) => `<div class="log-row"><strong>${a.event}</strong>: ${a.detail}</div>`)
+        .join("");
+    }
+
+    setInterval(() => {
+      if (activeOrderId) syncActiveOrder();
+    }, 1000);
+
+    refreshAll();
+  </script>
+</body>
+</html>

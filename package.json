@@ -1,0 +1,15 @@
+{
+  "name": "celebrare-direct-upi-v3",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Direct UPI Payments for Event Photos verified via Cloudflare Email Routing & Bank Alert Emails",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/scenarios.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "uuid": "^10.0.0"
+  }
+}

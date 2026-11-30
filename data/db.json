@@ -1,0 +1,289 @@
+{
+  "photographers": [
+    {
+      "id": "p_arjun",
+      "name": "Arjun Deshmukh",
+      "studio": "Deshmukh Frames",
+      "upiId": "arjun.frames@okaxis",
+      "intakeEmail": "arjun@pay.celebrare-events.in"
+    },
+    {
+      "id": "p_kavya",
+      "name": "Kavya Menon",
+      "studio": "Menon Lensworks",
+      "upiId": "kavya.lens@okicici",
+      "intakeEmail": "kavya@pay.celebrare-events.in"
+    }
+  ],
+  "events": [
+    {
+      "id": "e_garba",
+      "photographerId": "p_arjun",
+      "title": "Surat Navratri Mahotsav",
+      "location": "SIECC Dome, Surat",
+      "date": "2026-10-16"
+    },
+    {
+      "id": "e_run",
+      "photographerId": "p_kavya",
+      "title": "Kochi Half Marathon",
+      "location": "Marine Drive, Kochi",
+      "date": "2026-11-22"
+    }
+  ],
+  "photos": [
+    {
+      "id": "ph_101",
+      "eventId": "e_garba",
+      "label": "Aarti Glow #012",
+      "priceInr": 150,
+      "accent": "#ea580c"
+    },
+    {
+      "id": "ph_102",
+      "eventId": "e_garba",
+      "label": "Garba Twirl #048",
+      "priceInr": 150,
+      "accent": "#db2777"
+    },
+    {
+      "id": "ph_103",
+      "eventId": "e_garba",
+      "label": "Group Frame #091",
+      "priceInr": 200,
+      "accent": "#7c3aed"
+    },
+    {
+      "id": "ph_201",
+      "eventId": "e_run",
+      "label": "10K Split #007",
+      "priceInr": 120,
+      "accent": "#0284c7"
+    },
+    {
+      "id": "ph_202",
+      "eventId": "e_run",
+      "label": "Finish Arch #054",
+      "priceInr": 180,
+      "accent": "#059669"
+    },
+    {
+      "id": "ph_203",
+      "eventId": "e_run",
+      "label": "Podium Smile #102",
+      "priceInr": 120,
+      "accent": "#d97706"
+    }
+  ],
+  "requests": [
+    {
+      "id": "pay_64f16a28",
+      "orderTag": "ORD-7662",
+      "photographerId": "p_kavya",
+      "photographerName": "Kavya Menon",
+      "photographerStudio": "Menon Lensworks",
+      "photographerUpiId": "kavya.lens@okicici",
+      "intakeEmail": "kavya@pay.celebrare-events.in",
+      "eventId": "e_run",
+      "eventTitle": "Kochi Half Marathon",
+      "guestLabel": "Guest",
+      "photoIds": [
+        "ph_201"
+      ],
+      "amountPaise": 12000,
+      "amountInr": "120.00",
+      "upiIntentUrl": "upi://pay?pa=kavya.lens%40okicici&pn=Menon+Lensworks&am=120.00&cu=INR&tn=ORD-7662",
+      "status": "EXPIRED",
+      "createdAt": 1796066383242,
+      "expiresAt": 1796066389908,
+      "paidAt": null,
+      "matchedUtr": null,
+      "latePayment": {
+        "utr": "778899001122",
+        "amountInr": "120.00",
+        "bankName": "ICICI Bank",
+        "receivedAt": 1796066411995
+      }
+    },
+    {
+      "id": "pay_c92b505f",
+      "orderTag": "ORD-C62C",
+      "photographerId": "p_arjun",
+      "photographerName": "Arjun Deshmukh",
+      "photographerStudio": "Deshmukh Frames",
+      "photographerUpiId": "arjun.frames@okaxis",
+      "intakeEmail": "arjun@pay.celebrare-events.in",
+      "eventId": "e_garba",
+      "eventTitle": "Surat Navratri Mahotsav",
+      "guestLabel": "Guest",
+      "photoIds": [
+        "ph_101"
+      ],
+      "amountPaise": 15000,
+      "amountInr": "150.00",
+      "upiIntentUrl": "upi://pay?pa=arjun.frames%40okaxis&pn=Deshmukh+Frames&am=150.00&cu=INR&tn=ORD-C62C",
+      "status": "PAID",
+      "createdAt": 1796066189511,
+      "expiresAt": 1796066489511,
+      "paidAt": 1796066221539,
+      "matchedUtr": "551122334455",
+      "latePayment": null
+    }
+  ],
+  "transactions": [
+    {
+      "utr": "551122334455",
+      "photographerId": "p_arjun",
+      "requestId": "pay_c92b505f",
+      "requestTag": "ORD-C62C",
+      "amountPaise": 15000,
+      "status": "PAID",
+      "recordedAt": 1796066221539
+    },
+    {
+      "utr": "778899001122",
+      "photographerId": "p_kavya",
+      "requestId": "pay_64f16a28",
+      "requestTag": "ORD-7662",
+      "amountPaise": 12000,
+      "status": "LATE_AFTER_EXPIRY",
+      "recordedAt": 1796066411995
+    }
+  ],
+  "inboxEmails": [
+    {
+      "id": "eml_b7f9d7e",
+      "receivedAt": "2026-11-30T19:20:11.995Z",
+      "from": "alerts@icicibank.com",
+      "to": "kavya@pay.celebrare-events.in",
+      "subject": "INR 120.00 credited to A/c",
+      "trusted": true,
+      "trustReason": "Verified bank sender + DKIM/SPF",
+      "bankName": "ICICI Bank",
+      "parsed": {
+        "valid": true,
+        "amountPaise": 12000,
+        "amountInr": "120.00",
+        "utr": "778899001122",
+        "orderTag": null,
+        "vpa": "kavya.lens@okicici"
+      },
+      "snippet": "Dear Customer, Rs. 120.00 has been credited to your account linked to kavya.lens@okicici via UPI Ref 778899001122.",
+      "verdict": "LATE_AFTER_5MIN",
+      "detail": "Payment arrived after 5-min expiry for ORD-7662. Kept EXPIRED; flagged for manual resolution"
+    },
+    {
+      "id": "eml_605e2d2",
+      "receivedAt": "2026-11-30T19:18:43.775Z",
+      "from": "fake-alerts@gmail.com",
+      "to": "arjun@pay.celebrare-events.in",
+      "subject": "Credit Alert: Rs. 150.00 credited via UPI",
+      "trusted": false,
+      "trustReason": "Sender 'fake-alerts@gmail.com' is not on the verified bank allowlist",
+      "bankName": null,
+      "parsed": {
+        "valid": true,
+        "amountPaise": 15000,
+        "amountInr": "150.00",
+        "utr": "998877665544",
+        "orderTag": null,
+        "vpa": "arjun.frames@okaxis"
+      },
+      "snippet": "Dear Customer, Rs. 150.00 has been credited to your account linked to arjun.frames@okaxis via UPI Ref 998877665544.",
+      "verdict": "REJECTED_UNTRUSTED",
+      "detail": "Sender 'fake-alerts@gmail.com' is not on the verified bank allowlist"
+    },
+    {
+      "id": "eml_741b6b8",
+      "receivedAt": "2026-11-30T19:18:10.508Z",
+      "from": "alerts@hdfcbank.net",
+      "to": "arjun@pay.celebrare-events.in",
+      "subject": "Credit Alert: Rs. 150.00 credited via UPI",
+      "trusted": true,
+      "trustReason": "Verified bank sender + DKIM/SPF",
+      "bankName": "HDFC Bank",
+      "parsed": {
+        "valid": true,
+        "amountPaise": 15000,
+        "amountInr": "150.00",
+        "utr": "551122334455",
+        "orderTag": null,
+        "vpa": "arjun.frames@okaxis"
+      },
+      "snippet": "Dear Customer, Rs. 150.00 has been credited to your account linked to arjun.frames@okaxis via UPI Ref 551122334455.",
+      "verdict": "DUPLICATE_UTR",
+      "detail": "UTR 551122334455 already recorded (PAID on ORD-C62C)"
+    },
+    {
+      "id": "eml_993b98e",
+      "receivedAt": "2026-11-30T19:17:01.539Z",
+      "from": "alerts@hdfcbank.net",
+      "to": "arjun@pay.celebrare-events.in",
+      "subject": "Credit Alert: Rs. 150.00 credited via UPI",
+      "trusted": true,
+      "trustReason": "Verified bank sender + DKIM/SPF",
+      "bankName": "HDFC Bank",
+      "parsed": {
+        "valid": true,
+        "amountPaise": 15000,
+        "amountInr": "150.00",
+        "utr": "551122334455",
+        "orderTag": null,
+        "vpa": "arjun.frames@okaxis"
+      },
+      "snippet": "Dear Customer, Rs. 150.00 has been credited to your account linked to arjun.frames@okaxis via UPI Ref 551122334455.",
+      "verdict": "CONFIRMED_PAID",
+      "detail": "Confirmed ₹150.00 (UTR 551122334455) for ORD-C62C; unlocked 1 photo(s)"
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "886b158e",
+      "ts": "2026-11-30T19:20:11.995Z",
+      "event": "LATE_PAYMENT_FLAGGED",
+      "detail": "UTR 778899001122 for ORD-7662 arrived past 5-min limit"
+    },
+    {
+      "id": "06306894",
+      "ts": "2026-11-30T19:19:50.908Z",
+      "event": "REQUEST_EXPIRED",
+      "detail": "ORD-7662 expired after 5-minute window"
+    },
+    {
+      "id": "bd8febc5",
+      "ts": "2026-11-30T19:19:43.242Z",
+      "event": "PAYMENT_REQUEST_CREATED",
+      "detail": "ORD-7662 for ₹120.00 (1 photo(s)) -> kavya.lens@okicici"
+    },
+    {
+      "id": "2c209547",
+      "ts": "2026-11-30T19:18:43.776Z",
+      "event": "UNTRUSTED_EMAIL_BLOCKED",
+      "detail": "From fake-alerts@gmail.com: Sender 'fake-alerts@gmail.com' is not on the verified bank allowlist"
+    },
+    {
+      "id": "5a6771a5",
+      "ts": "2026-11-30T19:18:10.508Z",
+      "event": "DUPLICATE_UTR_REJECTED",
+      "detail": "UTR 551122334455 already recorded (PAID on ORD-C62C)"
+    },
+    {
+      "id": "72e0b516",
+      "ts": "2026-11-30T19:17:01.539Z",
+      "event": "PAYMENT_CONFIRMED",
+      "detail": "Confirmed ₹150.00 (UTR 551122334455) for ORD-C62C; unlocked 1 photo(s)"
+    },
+    {
+      "id": "808f096f",
+      "ts": "2026-11-30T19:16:29.511Z",
+      "event": "PAYMENT_REQUEST_CREATED",
+      "detail": "ORD-C62C for ₹150.00 (1 photo(s)) -> arjun.frames@okaxis"
+    },
+    {
+      "id": "3441e97d",
+      "ts": "2026-11-30T19:15:52.044Z",
+      "event": "SYSTEM_SEEDED",
+      "detail": "Initialized 2 photographers, 2 events, and 6 event photos"
+    }
+  ]
+}

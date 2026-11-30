@@ -1,0 +1,10 @@
+name = "celebrare-email-intake"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+WEBHOOK_URL = "http://localhost:3000/api/webhooks/cloudflare-email"
+ALLOWED_DOMAIN = "pay.celebrare-events.in"
+
+# Set secret in Cloudflare:
+# npx wrangler secret put WORKER_HMAC_SECRET
